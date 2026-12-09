@@ -23,5 +23,14 @@ resource "aws_vpc_peering_connection" "vpc_peering_connections" {
       allow_remote_vpc_dns_resolution = requester.value.allow_remote_vpc_dns_resolution
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

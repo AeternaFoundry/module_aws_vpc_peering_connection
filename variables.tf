@@ -15,6 +15,10 @@ Optional:
         - allow_remote_vpc_dns_resolution (optional)
     - requester (block):
         - allow_remote_vpc_dns_resolution (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -31,6 +35,11 @@ EOT
     }))
     requester = optional(object({
       allow_remote_vpc_dns_resolution = optional(bool)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
 }
